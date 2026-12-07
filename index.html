@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CAPIT TAKDIR</title>
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<style>
+:root{--bg:#07060a;--am:#ffb000;--gr:#5cff8a;--mg:#c2468f;--paper:#f4ecd8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
+*{box-sizing:border-box}
+html,body{background:var(--bg);color:var(--gr);font-family:'Courier New',ui-monospace,monospace;margin:0}
+body::after{content:'';position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.22) 0 1px,transparent 1px 3px);z-index:50}
+body{min-height:100vh;text-shadow:0 0 6px currentColor}
+#mute{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));right:12px;z-index:60;border:2px solid var(--am);color:var(--am);background:#000;padding:6px 10px;font:bold 12px monospace}
+main{max-width:440px;margin:0 auto;padding:64px 16px 40px}
+.scr{display:none}.scr.on{display:block}
+h1{color:var(--am);font-size:34px;letter-spacing:3px;text-align:center;margin:0;line-height:1.1}
+.sub{color:var(--mg);text-align:center;font-size:12px;margin:8px 0 22px}
+.box{border:2px solid var(--gr);padding:16px;background:#0b0f0b}
+label{display:block;font-size:12px;margin:12px 0 4px;color:var(--am)}
+input,select{width:100%;background:#000;border:2px solid var(--gr);color:var(--gr);padding:10px;font:16px monospace}
+.btn{display:block;width:100%;border:3px solid var(--am);color:var(--am);background:#000;font:bold 15px monospace;padding:14px 8px;margin-top:16px;cursor:pointer;text-shadow:inherit}
+.btn:active{background:var(--am);color:#000}
+.glass{position:relative;height:250px;border:3px solid var(--mg);background:linear-gradient(#150a14,#07060a);overflow:hidden}
+.claw{position:absolute;top:0;left:50%;width:0;transition:left .2s}
+.rope{position:absolute;left:-1px;width:2px;height:20px;background:var(--am);transition:height .8s linear}
+.head{position:absolute;left:-14px;width:28px;height:22px;border:3px solid var(--am);border-top:0;border-radius:0 0 14px 14px;transition:top .8s linear}
+.cap{position:absolute;top:196px;width:36px;height:36px;margin-left:-18px;border-radius:50%;border:3px solid #fff8;transition:top .8s linear}
+.ctl{display:grid;grid-template-columns:1fr 1.4fr 1fr;gap:10px}
+.ctl .btn{padding:20px 4px;font-size:17px;margin:0}
+.rc{position:relative;background:var(--paper);color:#222;padding:20px 16px 24px;margin-bottom:18px;text-shadow:none;font-size:14px;line-height:1.45;filter:drop-shadow(0 0 14px #ffb00055)}
+.rc::after{content:'';position:absolute;left:0;right:0;bottom:-10px;height:10px;background:linear-gradient(135deg,var(--paper) 5px,transparent 0) 0 0/10px 10px repeat-x,linear-gradient(225deg,var(--paper) 5px,transparent 0) 0 0/10px 10px repeat-x}
+.rc div{margin:2px 0;white-space:pre-wrap;word-break:break-word}
+.rc .h{font-weight:bold;text-align:center;font-size:16px}.rc .c{text-align:center}.rc .b{font-weight:bold;margin-top:8px}
+.sawer{background:var(--am);color:#000;border-color:#fff;box-shadow:0 0 16px var(--am);margin-top:22px}
+</style>
+</head>
+<body>
+<button id="mute" onclick="tm()">🔊 SUARA: ON</button>
+<main>
+<section id="s1" class="scr on">
+ <h1>CAPIT<br>TAKDIR</h1>
+ <p class="sub">★ MESIN RAMALAN HARIAN — TANPA SYARAT, TANPA REFUND ★</p>
+ <div class="box">
+  <label>NAMA PANGGILAN (OPSIONAL)</label><input id="nm" maxlength="20" placeholder="mis. Bestie">
+  <label>TANGGAL &amp; BULAN LAHIR</label>
+  <div style="display:grid;grid-template-columns:1fr 2fr;gap:8px">
+   <input id="dd" type="number" min="1" max="31" placeholder="Tgl">
+   <select id="mm"></select>
+  </div>
+  <p id="err" style="color:var(--mg);font-size:12px;min-height:16px;margin:8px 0 0"></p>
+  <button class="btn" onclick="start()">INSERT COIN (GRATIS, NO PAYLATER)</button>
+ </div>
+</section>
+<section id="s2" class="scr">
+ <p class="sub" id="zl" style="margin-top:0"></p>
+ <div class="glass" id="gl"><div class="claw" id="cl"><div class="rope" id="rp"></div><div class="head" id="hd" style="top:20px"></div></div></div>
+ <p id="st" style="text-align:center;font-size:13px;min-height:36px;margin:10px 0">Geser capit, terus gas turun. Jangan overthinking.</p>
+ <div class="ctl"><button class="btn" onclick="mv(-1)">◀ KIRI</button><button class="btn" style="color:var(--gr);border-color:var(--gr)" onclick="dr()">CAPIT!</button><button class="btn" onclick="mv(1)">KANAN ▶</button></div>
+</section>
+<section id="s3" class="scr"><div class="box" id="tm" style="min-height:200px;color:var(--am)"></div></section>
+<section id="s4" class="scr">
+ <div class="rc" id="rc"></div>
+ <button class="btn" onclick="sv()">SIMPAN STRUK (PNG)</button>
+ <button class="btn" style="border-color:var(--gr);color:var(--gr)" onclick="show(1)">MAIN LAGI</button>
+ <a class="btn sawer" style="text-align:center;text-decoration:none" href="https://saweria.co/pugarrestu" target="_blank" rel="noopener noreferrer">TRAKTIR ADMIN DONG BIAR BISA KREATIF TERUS! 🤗 (SAWERIA)</a>
+ <p style="text-align:center;font-size:11px;color:var(--mg);margin:10px 0 0">kalau link nggak kebuka: saweria.co/pugarrestu</p>
+ <div id="pv"></div>
+</section>
+</main>
+<script>
+const $=i=>document.getElementById(i),R=a=>a[Math.floor(Math.random()*a.length)];
+const BLN=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+$('mm').innerHTML='<option value="">Bulan</option>'+BLN.map((b,i)=>`<option value="${i+1}">${b}</option>`).join('');
+const Z=[
+['Capricorn','Workaholic yang Literally Takut Dibilang Santai',[
+'Honestly, lo kerja keras sampe lupa rasanya libur. Bos bilang "apresiasi", slip gaji bilang "ya udah".',
+'Hari ini lo di-cc 14 email yang nggak ada hubungannya sama lo. Which is, valid buat pura-pura sibuk.',
+'Target lo naik, gaji lo stay. Stop romantisasi hustle culture, mending tidur.',
+'Lo ngerasa paling dewasa, padahal saldo cuma cukup buat kopi satu. Tanggal tua nggak peduli sama KPI lo.',
+'Ada meeting yang harusnya jadi chat, dan lo duduk di situ 2 jam. Nyawa lo literally ke-rental.']],
+['Aquarius','Unik Katanya, Padahal Cuma Susah Dibales Chat',[
+'Lo ngerasa beda dari orang lain, tapi playlist lo sama kayak 10 juta orang. Honestly, valid aja sih.',
+'Ide lo brilian jam 2 pagi, jam 9 pagi lo lupa. Notes HP lo isinya kuburan.',
+'Social battery lo abis sebelum makan siang. Pura-pura sibuk aja, sah kok.',
+'Lo bakal ngejelasin konsep ke orang yang cuma mau "revisi dikit". Overthinking lo bakal premium.',
+'Lo pengen resign, tapi cicilan bilang "jangan nakal". Healing nunggu bonus yang nggak pernah dateng.']],
+['Pisces','Perasa Banget, Dikit-Dikit Nangis di Ojol',[
+'Lo overthinking chat "oke" dari doi selama 3 jam. Spoiler: dia emang cuma mau bilang oke.',
+'Mood lo naik turun kayak harga kopi susu. Hari ini lo butuh sunyi, bukan motivasi.',
+'Lo ngerasa dunia nggak ngerti lo, padahal lo belum bales chat dari kemarin. Which is, red flag buat diri sendiri.',
+'Duit healing lo abis buat checkout tengah malem. Klasik, nggak ada yang kaget.',
+'Kerjaan numpuk, lo malah ngelamun bikin skenario hidup lain. Deadline literally nggak peduli imajinasi lo.']],
+['Aries','Gas Duluan, Mikir Belakangan, Nyesel Kemudian',[
+'Lo ambil keputusan impulsif jam 11 malem. Besok pagi lo literally nanya diri sendiri, "kok bisa?"',
+'Emosi lo cepet nyala, kayak limit paylater yang cepet abis. Tarik napas, bos lo juga manusia, katanya.',
+'Lo pengen ngebuktiin sesuatu ke orang yang nggak inget nama lo. Honestly, buang energi.',
+'Lo ngerasa invincible sampe notif tagihan masuk. Vibe langsung turun 80%.',
+'Lo ngajak ribut di kolom komentar padahal belum sarapan. Mending ngopi dulu, bukan debat.']],
+['Taurus','Keras Kepala, Tapi Dompet Lebih Keras Nolaknya',[
+'Lo ngeyel soal hal yang lo sendiri nggak peduli. Gengsi lo literally mahal, saldo lo enggak.',
+'Lo butuh comfort food, comfort bed, comfort everything. Budget cuma cukup comfort mie instan.',
+'Lo ngerasa pantes dapet reward padahal belum ngerjain apa-apa. Valid, tapi cicilan nggak ngerti.',
+'Orang minta pendapat lo, lo ceramahin 20 menit. Mereka cuma pengen lo bilang "iya".',
+'Lo nunda kerjaan sambil bilang "ngumpulin energi". Energi lo literally udah kepake buat scroll.']],
+['Gemini','Mood Swing-nya Literally Bikin Orang Kena Mental',[
+'Pagi lo semangat, siang burnout, malem bikin rencana hidup baru. Konsisten banget jadi nggak konsisten.',
+'Lo ngomong A ke satu orang dan B ke orang lain. Honestly, dua-duanya lo yang percaya.',
+'Chat lo penuh drama, kerjaan lo penuh draft. Nggak ada satu pun yang selesai hari ini.',
+'Lo ngerasa punya 12 kepribadian, semuanya lagi males. Social battery lo di mode pesawat.',
+'Ide lo banyak, eksekusi nol. Tab browser lo 47, sama kayak jumlah red flag lo.']],
+['Cancer','Baperan Kelas Dunia, Kadang Cuma Gara-gara Titik di Chat',[
+'Lo baper sama chat yang ternyata auto-reply. Lo literally butuh healing dari bot.',
+'Lo nyimpen dendam sama orang yang udah lupa lo siapa. Overthinking lo udah jadi kerja sampingan.',
+'Rumah jadi tempat paling aman, dompet jadi tempat paling horor. Hari ini lo rebahan, wajar.',
+'Lo masak buat orang lain, tapi makan mie instan sendiri. Valid, tapi sad.',
+'Kenangan mantan muncul di Explore jam 1 pagi. Algoritma literally gaslighting lo.']],
+['Leo','Butuh Panggung, Padahal Cuma Ada Zoom Mingguan',[
+'Lo pengen diperhatiin, tapi kamera Zoom lo mati. Vibe lo literally nggak ketemu venue-nya.',
+'Lo ngerasa paling berkontribusi di tim, padahal yang ngerjain orang lain. Honestly, ya biasa aja.',
+'Postingan lo butuh 100 like biar ngerasa berharga. Hari ini dapet 14, termasuk akun lo yang satunya.',
+'Lo traktir temen biar kelihatan sultan, padahal tanggal tua. Paylater yang nanggung ego lo.',
+'Dipuji dikit, lo langsung ngerasa CEO. Realitanya email dari Senin belum lo bales.']],
+['Virgo','Perfeksionis Banget, Hasilnya Tetep Revisi Ke-17',[
+'Lo ngecek spreadsheet 6 kali, bos tetep bilang "ada typo". Itu typo di hidup lo, bukan di sel.',
+'Lo kritik kerjaan orang padahal kerjaan lo sendiri belum dimulai. Overthinking lo full time.',
+'Lo beresin meja biar ngerasa produktif. Kerjaan aslinya tetep nunggu, santai.',
+'Standar lo tinggi, gaji lo standar. Which is, burnout-nya premium.',
+'Lo nggak bisa tidur gara-gara satu kalimat di email jam 4 sore. Orang lain udah lupa, lo masih replay.']],
+['Libra','Susah Milih, Makan Siang Aja Butuh Voting',[
+'Lo butuh 40 menit milih menu, akhirnya pesen yang sama kayak kemarin. Hidup lo literally loop.',
+'Lo nggak enak nolak, jadinya ikut 3 acara semalam. Social battery lo mati di acara kedua.',
+'Lo bilang "terserah", tapi kesel sama semua pilihan. Honestly, ngomong aja sih.',
+'Lo pengen adil ke semua orang kecuali diri sendiri. Dompet lo yang jadi korban.',
+'Lo ngerasa harmonis sampe grup WA kantor bunyi. Vibe langsung kena ghosting duluan.']],
+['Scorpio','Misterius Katanya, Padahal Close Friends Udah Cerita Semua',[
+'Lo nyimpen rahasia, tapi story close friends lo bocor ke mana-mana. Honestly, nggak ada yang misterius.',
+'Lo tau semua gosip kantor tapi pura-pura nggak tau. Pro level, tapi capek juga kan.',
+'Dendam lo sistematis, catatannya rapi, eksekusinya nunggu gajian. Sabar, ada paylater.',
+'Lo ngerasa dikhianatin padahal cuma di-seen. Overthinking lo literally punya timeline.',
+'Intensitas lo bikin orang takut, termasuk barista. Pesen kopi aja kayak interogasi.']],
+['Sagittarius','Pengen Bebas, Tapi Cicilan Nggak Bisa Diajak Traveling',[
+'Lo pengen kabur ke Bali, tapi saldo cuma sampe Bekasi. WFC dari kasur aja dulu.',
+'Mulut lo jujur banget hari ini, dan itu red flag buat karier lo. Mending diem, valid.',
+'Lo bikin 5 rencana trip, nol yang dibooking. Itinerary lo literally fiksi.',
+'Lo ngerasa terlalu bebas buat komitmen, tapi langganan 7 aplikasi. Komitmen lo cuma ke auto-debit.',
+'FOMO lo kambuh gara-gara story temen di Jepang. Lo sendiri di kosan, ditemenin nasi telur.']]
+];
+const CUT=[20,19,21,20,21,21,23,23,23,23,22,22];
+const LOVE=[
+'HTS lo masuk bulan ke-8. Status nggak jelas, tapi lo tetep bales jam 2 pagi.',
+'Doi bales "haha" doang. Itu bukan sinyal, itu nisan.',
+'Mantan nge-like story lo. Jangan baper, dia lagi bosen, bukan rindu.',
+'Love bombing hari ini, ghosting minggu depan. Lo udah hafal siklusnya, tetep ikut.',
+'Red flag-nya segede bendera upacara, lo malah bilang "dia cuma lagi sibuk".',
+'Jodoh lo lagi on the way, kayak driver ojol yang cancel terus.',
+'Ada yang chat "lagi apa?". Siap-siap, ujungnya minta pinjem duit.',
+'Lo nunggu dia berubah. Dia nunggu lo berhenti nanya.',
+'Date pertama split bill sampe ke gorengan. Itu data, bukan sekadar bill.',
+'Dia bilang "aku nggak pantes buat kamu". Percaya aja, dia jujur sekali itu.',
+'Lo nge-stalk akun temennya mantan. Overthinking lo literally pake riset.',
+'Gebetan lo suka banget sama "ruang". Kasih aja, sekalian kosan lo.',
+'Dia ngajak "ketemu aja dulu", lo udah milih baju 3 jam. Dia pake kaos kemarin.',
+'Hari ini lo ngetik panjang, terus hapus semua. Sehat, harga diri lo aman.',
+'Gaslighting versi halus: "kamu terlalu sensitif". Terjemahan: "aku yang salah".',
+'Dia read doang, tapi story-nya update tiap 10 menit. Itu bukan sibuk, itu pilihan.',
+'Lo single bukan karena nggak laku, tapi standar lo literally nggak match sama realita.',
+'Bestie lo bilang "dia baik kok". Bestie lo juga bilang gitu soal mantan yang terakhir.',
+'Lo kangen, tapi sama versi dia yang cuma ada di kepala lo.',
+'Chemistry kuat, communication nol. Hubungan ini isinya vibe dan asumsi.',
+'Ada yang naksir lo diem-diem. Sayang, lo naksir yang nggak bales.',
+'Dia ngilang 3 minggu, balik bilang "kangen". Lo luluh. Lagi. Selamat, repeat customer.',
+'Date night berakhir di kosan masing-masing, sibuk scroll. Romantis versi sekarang.',
+'Lo minta kepastian, dia kasih stiker. Itu jawabannya.',
+'Lo jatuh cinta sama orang yang ramah ke semua orang. Itu service, bukan perasaan.'];
+const PANT=['Bales chat mantan','Ngecek saldo sebelum gajian','Bilang "gapapa" pas kenapa-napa','Buka grup WA kantor','Checkout jam 12 malem','Janji "kapan-kapan"','Debat di kolom komentar','Nge-stalk mantan','Kopi ketiga','Bilang "gue gampang kok"','Scroll TikTok "5 menit"','Ngasih password WiFi ke gebetan','Baca ulang chat lama','Nyalain notif email kerja','Ikut open PO dadakan','Nyoba resep viral','Ngomong "yaudah terserah"','Pinjem duit temen','Nonton 1 episode lagi','Bikin keputusan pas laper'];
+const LUCKY=['Charger yang kabelnya mau putus','Tisu bekas makan siang','Sendal jepit sebelah kiri','Struk Indomaret kemarin','Earphone kusut','Tumbler yang bocor','Stiker "Diskon 10%"','Kartu member yang nggak pernah dipake','Bungkus kopi sachet','Mouse pad retak','Sedotan stainless nggak pernah dicuci','Tote bag event 2019','Sticky note isinya "bayar listrik"','Lanyard kantor lama','Masker kain warna beige','Botol sambal tinggal seperempat','Kunci yang nggak tau buat apa','Power bank 12% doang','Kaos kaki beda motif','Kupon gratis ongkir kadaluarsa'];
+const LOAD=['SCANNING RED FLAGS...','CALCULATING SOCIAL BATTERY...','CHECKING LIMIT PAYLATER...','SYNCING MERCURY RETROGRADE...','READING STATUS WA DOI...','DECRYPTING GRUP WA KANTOR...','LOADING ALASAN BUAT LEMBUR...','COUNTING SISA SALDO TANGGAL TUA...'];
+let ac,mute=false;
+function bp(f,d=.1,t='square',dl=0){if(mute)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain(),s=ac.currentTime+dl;o.type=t;o.frequency.value=f;g.gain.setValueAtTime(.05,s);g.gain.exponentialRampToValueAtTime(.001,s+d);o.connect(g);g.connect(ac.destination);o.start(s);o.stop(s+d)}catch(e){}}
+const sfx={coin:()=>{bp(988,.08);bp(1319,.25,'square',.09)},move:()=>bp(220,.05),drop:()=>{for(let i=0;i<7;i++)bp(640-i*70,.08,'square',i*.1)},open:()=>[523,659,784,1047].forEach((f,i)=>bp(f,.1,'square',i*.09)),print:()=>{for(let i=0;i<10;i++)bp(150+Math.random()*100,.05,'sawtooth',i*.07)}};
+function tm(){mute=!mute;$('mute').textContent=mute?'🔇 SUARA: OFF':'🔊 SUARA: ON'}
+const show=n=>{document.querySelectorAll('.scr').forEach(s=>s.classList.remove('on'));$('s'+n).classList.add('on');scrollTo(0,0)};
+let Zi,name,cx=50,busy=false,caps=[];
+const CX=[10,30,50,70,90],COL=['#ff5ea8','#5cff8a','#ffb000','#6aa8ff','#c78bff'];
+function start(){
+ const d=+$('dd').value,m=+$('mm').value,mx=[31,29,31,30,31,30,31,31,30,31,30,31][m-1];
+ if(!m||!d||d<1||d>mx){$('err').textContent='Tanggal & bulan lahirnya diisi yang bener dong, jangan gaslighting mesin.';return}
+ $('err').textContent='';Zi=d<CUT[m-1]?m-1:m%12;name=$('nm').value.trim();
+ sfx.coin();$('zl').textContent='ZODIAK TERDETEKSI: '+Z[Zi][0].toUpperCase();
+ cx=50;busy=false;setClaw();$('rp').style.height='20px';$('hd').style.top='20px';
+ $('gl').querySelectorAll('.cap').forEach(e=>e.remove());
+ caps=CX.map((x,i)=>{const e=document.createElement('div');e.className='cap';e.style.left=x+'%';e.style.background=`radial-gradient(circle at 35% 30%,#fff9,${COL[i]} 55%)`;$('gl').appendChild(e);return{x,e}});
+ $('st').textContent='Geser capit, terus gas turun. Jangan overthinking.';show(2)}
+function setClaw(){$('cl').style.left=cx+'%'}
+function mv(d){if(busy)return;cx=Math.max(10,Math.min(90,cx+d*10));sfx.move();setClaw()}
+function dr(){
+ if(busy)return;busy=true;sfx.drop();$('rp').style.height='170px';$('hd').style.top='170px';
+ setTimeout(()=>{
+  const h=caps.find(c=>c.x===cx);
+  $('rp').style.height='20px';$('hd').style.top='20px';
+  if(h){h.e.style.top='40px';$('st').textContent='KENA! Takdir lo ketangkep.';setTimeout(go,1000)}
+  else{$('st').textContent='ZONK. Capit lo literally kosong, kayak inbox gebetan. Coba lagi.';setTimeout(()=>busy=false,900)}
+ },950)}
+function go(){
+ sfx.open();show(3);const t=$('tm');t.innerHTML='';
+ const ls=[...LOAD].sort(()=>Math.random()-.5).slice(0,4);
+ ls.forEach((l,i)=>setTimeout(()=>{t.innerHTML+='&gt; '+l+'<br>';bp(440+i*60,.06)},i*750));
+ setTimeout(()=>{t.innerHTML+='&gt; DONE. CETAK STRUK...'},ls.length*750);
+ setTimeout(receipt,ls.length*750+800)}
+const bar=p=>'█'.repeat(Math.round(p/10))+'░'.repeat(10-Math.round(p/10))+' '+p+'%';
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+let L=[];
+function receipt(){
+ const z=Z[Zi],dt=new Date().toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'}),S='- '.repeat(18).trim();
+ L=[{s:'h',t:'CAPIT TAKDIR — STRUK NASIB HARIAN'},{s:'c',t:dt},{s:'c',t:S},
+ {s:'b',t:'PEMAIN : '+(name||'Anonim (valid)')},{s:'b',t:'ZODIAK : '+z[0]},{s:'n',t:'"'+z[1]+'"'},{s:'c',t:S},
+ {s:'b',t:'RAMALAN HARI INI'},{s:'n',t:R(z[2])},
+ {s:'b',t:'RAMALAN CINTA'},{s:'n',t:R(LOVE)},{s:'c',t:S},
+ {s:'b',t:'STATUS HARI INI'},{s:'n',t:'SOCIAL BATTERY '+bar(rnd(8,70))},{s:'n',t:'CASHFLOW        '+bar(rnd(3,45))},{s:'n',t:'KEWARASAN       '+bar(rnd(10,65))},{s:'c',t:S},
+ {s:'b',t:'PANTANGAN HARI INI'},{s:'n',t:R(PANT)},
+ {s:'b',t:'LUCKY ITEM'},{s:'n',t:R(LUCKY)},{s:'c',t:S},
+ {s:'c',t:'*** TERIMA KASIH, SAMPAI NASIB BERIKUTNYA ***'},{s:'c',t:'Hiburan semata. Bukan nasihat finansial, apalagi nasihat cinta.'}];
+ $('rc').innerHTML=L.map(l=>`<div class="${l.s}">${l.t.replace(/&/g,'&amp;').replace(/</g,'&lt;')}</div>`).join('');
+ sfx.print();show(4)}
+function wrap(c,t,w){const o=[];let cur='';t.split(' ').forEach(x=>{const n=cur?cur+' '+x:x;if(c.measureText(n).width>w&&cur){o.push(cur);cur=x}else cur=n});o.push(cur);return o}
+function lay(c,W,draw){let y=34;const P=24,mw=W-P*2;L.forEach(l=>{const big=l.s=='h';c.font=(big||l.s=='b'?'bold ':'')+(big?18:15)+'px "Courier New",monospace';c.textAlign=(big||l.s=='c')?'center':'left';if(l.s=='b')y+=6;
+ wrap(c,l.t,mw).forEach(r=>{if(draw)c.fillText(r,c.textAlign=='center'?W/2:P,y);y+=big?26:21})});return y+12}
+function sv(){
+ const W=480,cv=document.createElement('canvas');cv.width=W;cv.height=100;let c=cv.getContext('2d');
+ const H=lay(c,W,false)+12;cv.height=H;c=cv.getContext('2d');
+ c.fillStyle='#07060a';c.fillRect(0,0,W,H);c.fillStyle='#f4ecd8';c.fillRect(0,0,W,H-12);
+ c.beginPath();c.moveTo(0,H-12);for(let x=0;x<W;x+=12){c.lineTo(x+6,H);c.lineTo(x+12,H-12)}c.closePath();c.fill();
+ c.fillStyle='#222';lay(c,W,true);
+ cv.toBlob(async b=>{
+  let d=null;try{d=await claude.use('downloads')}catch(e){}
+  if(d){try{await d.save({filename:'struk-nasib-capit-takdir.png',data:b});return}catch(e){if(e&&e.code=='declined')return}}
+  const u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download='struk-nasib-capit-takdir.png';document.body.appendChild(a);a.click();a.remove();$('pv').innerHTML='<p style="font-size:12px;color:var(--am);text-align:center">Tahan lama gambar di bawah, terus pilih Simpan / Save image.</p><img alt="Struk" style="width:100%;margin-top:8px;border:2px solid var(--am)" src="'+u+'">';
+  $('pv').scrollIntoView({behavior:'smooth'})})}
+</script>
+</body>
+</html>
