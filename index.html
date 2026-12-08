@@ -1,12 +1,6 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
- <meta property="og:title" content="Capit Takdir">
-<meta property="og:description" content="Udah cek takdir kamu hari ini?">
-<meta property="og:image" content="https://pugarrestu.github.io/Capit-Takdir/preview.jpeg">
-<meta property="og:url" content="https://pugarrestu.github.io/Capit-Takdir/">
-<meta property="og:type" content="website">
-<meta name="twitter:card" content="summary_large_image">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CAPIT TAKDIR</title>
@@ -227,7 +221,7 @@ function receipt(){
  {s:'b',t:'PANTANGAN HARI INI'},{s:'n',t:R(PANT)},
  {s:'b',t:'LUCKY ITEM'},{s:'n',t:R(LUCKY)},{s:'c',t:S},
  {s:'c',t:'*** TERIMA KASIH, SAMPAI NASIB BERIKUTNYA ***'},{s:'c',t:'Hiburan semata. Bukan nasihat finansial, apalagi nasihat cinta.'}];
- $('rc').innerHTML=L.map(l=>`<div class="${l.s}">${l.t.replace(/&/g,'&amp;').replace(/</g,'&lt;')}</div>`).join('');
+ $('pv').innerHTML='';$('rc').innerHTML=L.map(l=>`<div class="${l.s}">${l.t.replace(/&/g,'&amp;').replace(/</g,'&lt;')}</div>`).join('');
  sfx.print();show(4)}
 function wrap(c,t,w){const o=[];let cur='';t.split(' ').forEach(x=>{const n=cur?cur+' '+x:x;if(c.measureText(n).width>w&&cur){o.push(cur);cur=x}else cur=n});o.push(cur);return o}
 function lay(c,W,draw){let y=34;const P=24,mw=W-P*2;L.forEach(l=>{const big=l.s=='h';c.font=(big||l.s=='b'?'bold ':'')+(big?18:15)+'px "Courier New",monospace';c.textAlign=(big||l.s=='c')?'center':'left';if(l.s=='b')y+=6;
