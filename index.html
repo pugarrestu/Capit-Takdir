@@ -4,7 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CAPIT TAKDIR</title>
-<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<meta name="claude:search" content="CAPIT TAKDIR is a retro arcade claw-machine game that tells your daily horoscope. Enter your birth date, grab a capsule with the claw, and get a satirical Indonesian fortune receipt you can save or share. Neon CRT look, 8-bit sounds, similar to a zodiac gacha game.">
+<meta name="description" content="Capit takdir lo hari ini. Ramalan zodiak satir ala mesin capit retro, gratis, no paylater.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="CAPIT-TAKDIR: Udah cek takdir kamu hari ini?">
+<meta property="og:description" content="Mesin capit ramalan zodiak yang satir. Gratis, no paylater.">
+<meta property="og:url" content="https://pugarrestu.github.io/Capit-Takdir/">
+<meta property="og:image" content="https://pugarrestu.github.io/Capit-Takdir/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="CAPIT-TAKDIR: Udah cek takdir kamu hari ini?">
+<meta name="twitter:description" content="Mesin capit ramalan zodiak yang satir. Gratis, no paylater.">
+<meta name="twitter:image" content="https://pugarrestu.github.io/Capit-Takdir/og-image.jpg">
 <style>
 :root{--bg:#07060a;--am:#ffb000;--gr:#5cff8a;--mg:#c2468f;--paper:#f4ecd8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
 *{box-sizing:border-box}
@@ -33,6 +45,7 @@ input,select{width:100%;background:#000;border:2px solid var(--gr);color:var(--g
 .rc div{margin:2px 0;white-space:pre-wrap;word-break:break-word}
 .rc .h{font-weight:bold;text-align:center;font-size:16px}.rc .c{text-align:center}.rc .b{font-weight:bold;margin-top:8px}
 .sawer{background:var(--am);color:#000;border-color:#fff;box-shadow:0 0 16px var(--am);margin-top:22px}
+.sgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.stile{display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;color:var(--gr);font:11px monospace;text-decoration:none;cursor:pointer;text-shadow:none;padding:4px 0}.stile b{width:52px;height:52px;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:17px;border:2px solid #fff4}
 </style>
 </head>
 <body>
@@ -61,6 +74,8 @@ input,select{width:100%;background:#000;border:2px solid var(--gr);color:var(--g
 <section id="s3" class="scr"><div class="box" id="tm" style="min-height:200px;color:var(--am)"></div></section>
 <section id="s4" class="scr">
  <div class="rc" id="rc"></div>
+ <button class="btn" style="border-color:var(--mg);color:#ff5ea8" onclick="openShare()">BAGIKAN GAME INI</button>
+ <button class="btn" style="border-color:var(--mg);color:#ff5ea8" onclick="saveImg()">SIMPAN PNG</button>
  <button class="btn" onclick="sv()">SIMPAN STRUK (PNG)</button>
  <button class="btn" style="border-color:var(--gr);color:var(--gr)" onclick="show(1)">MAIN LAGI</button>
  <a class="btn sawer" style="text-align:center;text-decoration:none" href="https://saweria.co/pugarrestu" target="_blank" rel="noopener noreferrer">TRAKTIR ADMIN DONG BIAR BISA KREATIF TERUS! 🤗 (SAWERIA)</a>
@@ -68,6 +83,7 @@ input,select{width:100%;background:#000;border:2px solid var(--gr);color:var(--g
  <div id="pv"></div>
 </section>
 </main>
+<div id="shm" onclick="if(event.target===this)this.style.display='none'" style="display:none;position:fixed;inset:0;z-index:70;background:#000d;align-items:center;justify-content:center;padding:16px"><div class="box" style="width:100%;max-width:400px"><p style="color:var(--am);font-weight:bold;margin:0 0 14px;text-align:center">BAGIKAN GAME INI KE...</p><div id="shg" class="sgrid"></div><p id="shn" style="font-size:12px;color:var(--mg);min-height:16px;margin:12px 0 0;text-align:center"></p><button class="btn" style="margin-top:10px" onclick="$('shm').style.display='none'">TUTUP</button></div></div>
 <script>
 const $=i=>document.getElementById(i),R=a=>a[Math.floor(Math.random()*a.length)];
 const BLN=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
@@ -237,6 +253,66 @@ function sv(){
   if(d){try{await d.save({filename:'struk-nasib-capit-takdir.png',data:b});return}catch(e){if(e&&e.code=='declined')return}}
   const u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download='struk-nasib-capit-takdir.png';document.body.appendChild(a);a.click();a.remove();$('pv').innerHTML='<p style="font-size:12px;color:var(--am);text-align:center">Tahan lama gambar di bawah, terus pilih Simpan / Save image.</p><img alt="Struk" style="width:100%;margin-top:8px;border:2px solid var(--am)" src="'+u+'">';
   $('pv').scrollIntoView({behavior:'smooth'})})}
+function story(){
+ const W=1080,H=1920,cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');
+ const F='"Courier New",monospace',P=90,mw=W-P*2;
+ const nx=k=>L[L.findIndex(l=>l.t==k)+1].t,pc=k=>+L.find(l=>l.t.startsWith(k)).t.match(/(\d+)%/)[1];
+ const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#0d0618');g.addColorStop(1,'#07060a');c.fillStyle=g;c.fillRect(0,0,W,H);
+ c.strokeStyle='rgba(194,70,143,.13)';c.lineWidth=2;for(let x=0;x<=W;x+=60){c.beginPath();c.moveTo(x,0);c.lineTo(x,H);c.stroke()}for(let y=0;y<=H;y+=60){c.beginPath();c.moveTo(0,y);c.lineTo(W,y);c.stroke()}
+ c.strokeStyle='#ffb000';c.lineWidth=6;c.shadowColor='#ffb000';c.shadowBlur=24;c.strokeRect(40,40,W-80,H-80);c.shadowBlur=0;
+ const T=(t,x,y,sz,col,al,glow)=>{c.font='bold '+sz+'px '+F;c.fillStyle=col;c.textAlign=al||'left';c.shadowColor=col;c.shadowBlur=glow||0;c.fillText(t,x,y);c.shadowBlur=0};
+ const z=Z[Zi];let y=160;
+ T('CAPIT-TAKDIR',W/2,y,108,'#ffb000','center',30);y+=58;
+ T('— STRUK NASIB HARIAN —',W/2,y,34,'#5cff8a','center',10);y+=48;
+ T(L[1].t,W/2,y,30,'#9aa3a0','center');y+=84;
+ T('PEMAIN: '+(name||'Anonim (valid)'),P,y,38,'#5cff8a');y+=100;
+ T(z[0].toUpperCase(),P,y,88,'#ff5ea8','left',24);y+=26;
+ c.font='34px '+F;c.fillStyle='#ffb000';c.textAlign='left';wrap(c,'"'+z[1]+'"',mw).forEach(r=>{y+=44;c.fillText(r,P,y)});y+=66;
+ const sec=(h,t)=>{T(h,P,y,32,'#5cff8a');y+=46;c.font='36px '+F;c.fillStyle='#f4ecd8';c.textAlign='left';wrap(c,t,mw).forEach(r=>{c.fillText(r,P,y);y+=49});y+=34};
+ sec('▌RAMALAN HARI INI',nx('RAMALAN HARI INI'));
+ sec('▌RAMALAN CINTA',nx('RAMALAN CINTA'));
+ T('▌STATUS HARI INI',P,y,32,'#5cff8a');y+=52;
+ [['SOCIAL BATTERY','SOCIAL BATTERY','#5cff8a'],['CASHFLOW','CASHFLOW','#ffb000'],['KEWARASAN','KEWARASAN','#ff5ea8']].forEach(a=>{const p=pc(a[0]);T(a[1],P,y,30,'#f4ecd8');c.strokeStyle=a[2];c.lineWidth=3;c.strokeRect(P+330,y-30,400,36);c.fillStyle=a[2];c.fillRect(P+334,y-26,392*p/100,28);T(p+'%',P+750,y,30,a[2]);y+=62});y+=26;
+ sec('▌PANTANGAN HARI INI',nx('PANTANGAN HARI INI'));
+ sec('▌LUCKY ITEM',nx('LUCKY ITEM'));
+ c.fillStyle='rgba(0,0,0,.22)';for(let s=0;s<H;s+=6)c.fillRect(0,s,W,2);
+ T('MAIN & CEK TAKDIR LO DI',W/2,H-165,30,'#5cff8a','center');
+ T('pugarrestu.github.io/Capit-Takdir',W/2,H-110,40,'#ffb000','center',16);
+ return cv}
+async function dl(b,fn,n){
+ let d=null;try{d=await claude.use('downloads')}catch(e){}
+ if(d){try{await d.save({filename:fn,data:b});return}catch(e){if(e&&e.code=='declined')return}}
+ const u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=fn;document.body.appendChild(a);a.click();a.remove();
+ $('pv').innerHTML='<p style="font-size:12px;color:var(--am);text-align:center">'+(n?n+' ':'')+'Tahan lama gambar di bawah, terus pilih Simpan / Save image.</p><img alt="Takdir" style="width:100%;max-width:360px;display:block;margin:8px auto 0;border:2px solid var(--am)" src="'+u+'">';
+ $('pv').scrollIntoView({behavior:'smooth'})}
+const blob=()=>new Promise(r=>story().toBlob(r,'image/png'));
+async function saveImg(){dl(await blob(),'takdir-saya.png')}
+let SF=null;
+async function shareImg(){
+ const f=SF||new File([await blob()],'takdir-saya.png',{type:'image/png'});
+ let err='canShare tidak tersedia';
+ if(navigator.canShare&&navigator.canShare({files:[f]})){
+  for(const o of [{files:[f],text:'Takdir gue hari ini. Main juga: pugarrestu.github.io/Capit-Takdir'},{files:[f]}]){
+   try{await navigator.share(o);return}catch(e){if(e&&e.name=='AbortError')return;err=(e&&e.name)||'error'}}
+ }else if(navigator.canShare)err='browser menolak berbagi file gambar';
+ dl(f,'takdir-saya.png','Menu bagikan nggak bisa dibuka di browser ini ('+err+'), jadi gambar di-download.')}
+const GU='https://pugarrestu.github.io/Capit-Takdir/',GT='Gue baru nyapit takdir di CAPIT-TAKDIR 🕹️ Ramalannya satir banget, gratis, no paylater. Coba juga:';
+const SH=[['WhatsApp','WA','#25d366',()=>'https://wa.me/?text='+encodeURIComponent(GT+' '+GU)],
+['Telegram','TG','#2aabee',()=>'https://t.me/share/url?url='+encodeURIComponent(GU)+'&text='+encodeURIComponent(GT)],
+['X / Twitter','X','#000',()=>'https://twitter.com/intent/tweet?text='+encodeURIComponent(GT)+'&url='+encodeURIComponent(GU)],
+['Facebook','FB','#1877f2',()=>'https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(GU)],
+['Threads','@','#000',()=>'https://www.threads.net/intent/post?text='+encodeURIComponent(GT+' '+GU)],
+['LINE','LN','#06c755',()=>'https://line.me/R/msg/text/?'+encodeURIComponent(GT+' '+GU)]];
+function openShare(){
+ $('shn').textContent='';
+ $('shg').innerHTML=(navigator.share?`<button class="btn" style="grid-column:1/-1;margin:0;border-color:var(--gr);color:var(--gr)" onclick="nsh()">BAGIKAN LANGSUNG KE APLIKASI HP</button><p style="grid-column:1/-1;font-size:11px;margin:0 0 6px;color:var(--am);text-align:center">Lewat aplikasi yang sudah ada di HP-mu, jadi nggak perlu login ulang. Pilihan di bawah membuka versi web.</p>`:'')+SH.map(s=>`<a class="stile" href="${s[3]()}" target="_blank" rel="noopener noreferrer"><b style="background:${s[2]}">${s[1]}</b>${s[0]}</a>`).join('')+
+ `<button class="stile" onclick="cp(0)"><b style="background:#ffb000;color:#000">⧉</b>Salin Link</button><button class="stile" onclick="cp(1)"><b style="background:linear-gradient(45deg,#f9a03f,#d6249f,#5851db)">IG</b>Instagram</button>`;
+ $('shm').style.display='flex'}
+function cp(ig){
+ const t=GT+' '+GU,ok=()=>$('shn').textContent=ig?'Link disalin! Instagram nggak punya tombol share web, jadi tempel di Story (stiker Link) atau bio. Kartu gambarnya bisa lewat SIMPAN PNG.':'Link disalin!';
+ const fb=()=>{const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(e){$('shn').textContent='Salin manual: '+GU}a.remove()};
+ if(navigator.clipboard)navigator.clipboard.writeText(t).then(ok,fb);else fb()}
+async function nsh(){try{await navigator.share({title:'CAPIT-TAKDIR',text:GT,url:GU})}catch(e){}}
 </script>
 </body>
 </html>
